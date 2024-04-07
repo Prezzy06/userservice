@@ -2,45 +2,55 @@ package com.singhdevhub.userservice.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.NonNull;
 import lombok.Setter;
 
-@Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonNaming(PropertyNamingStrategy.SnakeCaseStrategy.class)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class UserInfoDto
 {
 
-
-    private Long id;
-
-    @Id
     @JsonProperty("user_id")
+    @NonNull
     private String userId;
 
     @JsonProperty("first_name")
+    @NonNull
     private String firstName;
 
     @JsonProperty("last_name")
+    @NonNull
     private String lastName;
 
     @JsonProperty("phone_number")
+    @NonNull
     private Long phoneNumber;
 
+    @JsonProperty("email")
+    @NonNull
     private String email;
 
     @JsonProperty("profile_pic")
     private String profilePic;
+
+    public UserInfo transformToUserInfo() {
+        return UserInfo.builder()
+                .firstName(firstName)
+                .lastName(lastName)
+                .userId(userId)
+                .email(email)
+                .profilePic(profilePic)
+                .phoneNumber(phoneNumber).build();
+    }
 
 }
